@@ -18,12 +18,12 @@ message("[BuildInfo] Output Directory: ${BUILD_OUTPUT_DIR}")
 # Set the library name based on kernel version and VPU_CFI_FLAG
 if(${KERNEL_NUMBER} VERSION_GREATER_EQUAL 5.4)
 if (${VPU_CFI_FLAG})
-    set(LIBS "lib_HEVC_E3_CODEC_${VPU_ARCH}${USE_CLANG}.lo")
+    set(LIBS "lib_HEVC_E3_CODEC_${VPU_ARCH}.lo")
 else()
-    set(LIBS "lib_HEVC_E3_CODEC_${VPU_ARCH}${USE_CLANG}.o")
+    set(LIBS "lib_HEVC_E3_CODEC_${VPU_ARCH}.o")
 endif()
 else()
-    set(LIBS "lib_HEVC_E3_CODEC_${VPU_ARCH}${USE_CLANG}.lo")
+    set(LIBS "lib_HEVC_E3_CODEC_${VPU_ARCH}.lo")
 endif()
 
 # Calculate the length of the CHIPSET and validate it
@@ -117,7 +117,6 @@ add_lib_version_to_cflags("${LIB_VER}")
 # Copy the library from source to destination
 message(STATUS "copy: from ${LIBS_FROM} to ${CMAKE_CURRENT_BINARY_DIR}/${LIBS}")
 configure_file(${LIBS_FROM} ${CMAKE_CURRENT_BINARY_DIR}/${LIBS} COPYONLY)
-
 
 # Write the Kbuild configuration in the binary directory
 file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/Kbuild "obj-m := ${OUTPUT_DRIVER}.o\n")

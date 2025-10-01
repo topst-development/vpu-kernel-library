@@ -10,20 +10,20 @@
 #include <linux/io.h>
 
 #ifndef CONFIG_VPU_UNUSE_AUTOCONFIG
-# 	include <video/tcc/autoconf.h>
+#	include <video/tcc/autoconf.h>
 #endif
 
 #ifdef CONFIG_VPU_PROCFS
-# 	include <linux/proc_fs.h>
-# 	include <linux/seq_file.h>
+#	include <linux/proc_fs.h>
+#	include <linux/seq_file.h>
 # 	define DEVICE_NAME "hevc_enc"
 	static struct proc_dir_entry *vpu_hevc_enc_proc = NULL;
 
-# 	if defined(CONFIG_TCC805X_CA53Q) || defined(CONFIG_TCC807X_CA55_SUB)
+#	if defined(CONFIG_TCC805X_CA53Q) || defined(CONFIG_TCC807X_CA55_SUB)
 # 		define SHARE_POINT_ADDR_HEVC_ENC 0x50000000
-# 	else
+#	else
 # 		define SHARE_POINT_ADDR_HEVC_ENC 0x30000000
-# 	endif
+#	endif
 
 # 	define SHARE_POINT_ORDER_HEVC_ENC 4U
 # 	define SHARE_POINT_GAP_HEVC_ENC 128U
@@ -33,8 +33,8 @@
 #define HAVE_PROC_OPS
 #endif
 
-typedef long codec_handle_t; 		//!< handle
-typedef int codec_result_t; 		//!< return value
+typedef long codec_handle_t;		//!< handle
+typedef int codec_result_t;		//!< return value
 
 #if !defined(CONFIG_VPU_ALIGN_WITH_PAGE_SIZE)
 	unsigned int g_nFrameBufferAlignSize = 1;
@@ -43,6 +43,7 @@ typedef int codec_result_t; 		//!< return value
 #endif
 
 codec_result_t TCC_VPU_HEVC_ENC(int Op, codec_handle_t * pHandle, void *pParam1, void *pParam2);
+
 #ifdef CONF_TCC_VPU_EXIT_HEVC_ENC
 codec_result_t TCC_VPU_HEVC_ENC_ESC(int Op, codec_handle_t *pHandle, void *pParam1, void *pParam2);
 codec_result_t TCC_VPU_HEVC_ENC_EXT(int Op, codec_handle_t *pHandle, void *pParam1, void *pParam2);
@@ -99,7 +100,6 @@ int tcc_vpu_hevc_enc_ext(int Op, codec_handle_t *pHandle, void *pParam1, void *p
 EXPORT_SYMBOL(tcc_vpu_hevc_enc_ext);
 #endif
 
-
 #ifdef CONFIG_VPU_PROCFS
 static void *vpu_hevc_enc_device_start(struct seq_file *sf, loff_t *pos)
 {
@@ -143,10 +143,10 @@ static int vpu_hevc_enc_device_open(struct inode *inode, struct file *file) {
 #ifdef HAVE_PROC_OPS
 static void FormatOutput(char* dst, size_t dst_size, char* formatstring, ...)
 {
-    va_list args;
-    va_start(args, formatstring);
-    vsnprintf(dst, dst_size, formatstring, args);
-    va_end(args);
+	va_list args;
+	va_start(args, formatstring);
+	vsnprintf(dst, dst_size, formatstring, args);
+	va_end(args);
 }
 
 static ssize_t	vpu_hevc_enc_device_read_kernel_buffer(struct file *file, char __user *buf, size_t count, loff_t *ppos)
@@ -244,5 +244,5 @@ MODULE_VERSION("unknown");
 #endif
 
 MODULE_AUTHOR("Telechips.");
-MODULE_DESCRIPTION("TCC vpu_hevc_enc library");
+MODULE_DESCRIPTION("TOPST vpu_hevc_enc library");
 MODULE_LICENSE("Proprietary");

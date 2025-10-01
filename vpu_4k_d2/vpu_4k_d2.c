@@ -10,31 +10,31 @@
 #include <linux/io.h>
 
 #ifndef CONFIG_VPU_UNUSE_AUTOCONFIG
-# 	include <video/tcc/autoconf.h>
+#	include <video/tcc/autoconf.h>
 #endif
 
 #ifdef CONFIG_VPU_PROCFS
-# 	include <linux/proc_fs.h>
-# 	include <linux/seq_file.h>
-# 	define DEVICE_NAME "4kd2"
+#	include <linux/proc_fs.h>
+#	include <linux/seq_file.h>
+#	define DEVICE_NAME "4kd2"
 	static struct proc_dir_entry *vpu_4k_d2_proc = NULL;
 
-#   if defined(CONFIG_TCC805X_CA53Q) || defined(CONFIG_TCC807X_CA55_SUB)
-# 	 	define SHARE_POINT_ADDR_4KD2 0x50000000
-# 	else
-# 	 	define SHARE_POINT_ADDR_4KD2 0x30000000
-# 	endif
+#	if defined(CONFIG_TCC805X_CA53Q) || defined(CONFIG_TCC807X_CA55_SUB)
+#		define SHARE_POINT_ADDR_4KD2 0x50000000
+#	else
+#		define SHARE_POINT_ADDR_4KD2 0x30000000
+#	endif
 
-# 	define SHARE_POINT_ORDER_4KD2 3U
-# 	define SHARE_POINT_GAP_4KD2 128U
+#	define SHARE_POINT_ORDER_4KD2 3U
+#	define SHARE_POINT_GAP_4KD2 128U
 #endif
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5,6,0)
 #define HAVE_PROC_OPS
 #endif
 
-typedef long codec_handle_t; 		//!< handle
-typedef int codec_result_t; 		//!< return value
+typedef long codec_handle_t;		//!< handle
+typedef int codec_result_t;		//!< return value
 
 #if !defined(CONFIG_VPU_ALIGN_WITH_PAGE_SIZE)
 	unsigned int g_nFrameBufferAlignSize = 1;
@@ -55,7 +55,7 @@ int tcc_vpu_4k_d2_dec_esc(int Op, codec_handle_t *pHandle, void *pParam1, void *
 int tcc_vpu_4k_d2_dec_ext( int Op, codec_handle_t *pHandle, void *pParam1, void *pParam2);
 
 #ifdef CONFIG_VPU_PROCFS
-# 	define vpu_4k_d2_fourcc(a, b, c, d)\
+#	define vpu_4k_d2_fourcc(a, b, c, d)\
 	((__u32)(a) | ((__u32)(b) << 8) | ((__u32)(c) << 16) | ((__u32)(d) << 24))
 
 	typedef struct st_vpu_4k_d2_func_t {
@@ -142,10 +142,10 @@ static int vpu_4k_d2_device_open(struct inode *inode, struct file *file) {
 #ifdef HAVE_PROC_OPS
 static void FormatOutput(char* dst, size_t dst_size, char* formatstring, ...)
 {
-    va_list args;
-    va_start(args, formatstring);
-    vsnprintf(dst, dst_size, formatstring, args);
-    va_end(args);
+	va_list args;
+	va_start(args, formatstring);
+	vsnprintf(dst, dst_size, formatstring, args);
+	va_end(args);
 }
 
 static ssize_t	vpu_4k_d2_device_read_kernel_buffer(struct file *file, char __user *buf, size_t count, loff_t *ppos)
@@ -169,7 +169,6 @@ static const struct file_operations vpu_4k_d2_p_ops = {
 	.release = seq_release,
 };
 #endif
-
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5,10,0)
 static void vpu_4kd2_create_access_pointer_by_mem(void)

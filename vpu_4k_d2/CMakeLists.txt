@@ -118,7 +118,6 @@ add_lib_version_to_cflags("${LIB_VER}")
 message(STATUS "copy: from ${LIBS_FROM} to ${CMAKE_CURRENT_BINARY_DIR}/${LIBS}")
 configure_file(${LIBS_FROM} ${CMAKE_CURRENT_BINARY_DIR}/${LIBS} COPYONLY)
 
-
 # Write the Kbuild configuration in the binary directory
 file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/Kbuild "obj-m := ${OUTPUT_DRIVER}.o\n")
 file(APPEND ${CMAKE_CURRENT_BINARY_DIR}/Kbuild "${OUTPUT_DRIVER}-objs := ${MODULE}.o ${LIBS}")

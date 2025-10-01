@@ -22,5 +22,11 @@ message("[BuildInfo] Chipset : ${CHIPSET}")
 message("[BuildInfo] Kernel Dir : ${KERNELHEADERS_DIR}")
 
 
-add_subdirectory(vpu_4k_d2)
-add_subdirectory(vpu_hevc_enc)
+if(${CHIPSET} STREQUAL "tcc750x")
+    add_subdirectory(vpu_hevc_enc)
+elseif(${CHIPSET} STREQUAL "tcc805x")
+    add_subdirectory(vpu_c7)
+    add_subdirectory(vpu_4k_d2)
+    add_subdirectory(vpu_hevc_enc)
+else()
+endif()
